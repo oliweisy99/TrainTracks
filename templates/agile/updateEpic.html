@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block base %}
+	{% load static %}
+	{% load bootstrap4 %}
+	{% load crispy_forms_field %}
+	{% load crispy_forms_tags %}
+	{% load crispy_forms_filters %}
+	{% load i18n %}
+
+	<div class="text-center" style="margin-top: 25px">
+		<h2 class="text-center" style="">Edit Epic</h2>
+	</div>
+
+	<div class="container"
+	     style="background: white;padding: 25px; border: solid 2px #D5D5D5; border-radius: 10px; margin-bottom: 25px">
+
+
+		<form action="" method="post">
+			{% csrf_token %}
+
+			<div class="row">
+				<div class="col-12">
+					{{ form.title|as_crispy_field }}
+				</div>
+{#				<div class="col-5">#}
+{#					{{ form.dueDate|as_crispy_field }}#}
+{#				</div>#}
+{#				<div class="col-1" style="margin-top: 22.5px;">#}
+{#					<label>#}
+{#						<input type="color" name="colour" value="{{ object.colour }}" class="form-control form-control-color">#}
+{#					</label>#}
+{#				</div>#}
+			</div>
+			<br>
+			{{ form.description|as_crispy_field }}
+			<div class="row">
+				<div class="col">
+					{#								<p style="margin-top: 11px;">Colour</p><input type="color" style="width: 100%;">#}
+				</div>
+			</div>
+			<br>
+			<a class="btn btn-light" type="button" href="{% url 'agile:board' %}">Cancel</a>
+			<input class="btn btn-secondary" type="submit" name="AddEpic" value="Update">
+			<a class="btn btn-warning" type="button" href="{% url 'agile:deleteEpic' pk=object.id %}">Delete</a>
+
+		</form>
+	</div>
+{% endblock %}

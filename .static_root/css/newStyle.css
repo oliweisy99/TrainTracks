@@ -1,0 +1,363 @@
+.verySmallBlockLone {
+	display: inline-block;
+	width: 70%;
+	height: 40px;
+	margin: 9px;
+	margin-bottom: 10px;
+	transition: width .4s, height .4s, transform .4s;
+	color: transparent;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+.verySmallBlockLone:hover {
+	width: 150px;
+	height: 150px;
+	color: black;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	position: relative;
+}
+
+@media (min-width: 576px) {
+	.verySmallBlockLone {
+		display: inline-block;
+		width: 70%;
+		height: 40px;
+		margin: 9px;
+		margin-bottom: 10px;
+	}
+}
+
+@media (min-width: 768px) {
+	.verySmallBlockLone {
+		display: inline-block;
+		width: 70%;
+		height: 40px;
+		margin: 9px;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 1200px) {
+	.verySmallBlockLone {
+		display: inline-block;
+		width: 80%;
+		height: 40px;
+		margin: 9px;
+		margin-bottom: 20px;
+	}
+}
+
+.myOverlay {
+	display: none;
+	background: rgba(255, 255, 255, 0.8);
+	border-radius: 10px;
+	border-style: dotted;
+	border-color: rgba(138, 138, 138, 0.5);
+	margin-right: -50px;
+}
+
+
+.verySmallBlockMixed {
+	display: inline-block;
+	width: 32%;
+	height: 40px;
+	margin: 9px;
+	margin-bottom: 10px;
+	transition: width .4s, height .4s, transform .4s;
+	color: transparent;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+.verySmallBlockMixed:hover {
+	width: 150px;
+	height: 100px;
+	color: rgba(0, 0, 0, 0.8);
+	text-overflow: ellipsis;
+	overflow: hidden;
+	position: relative;
+}
+
+@media (min-width: 768px) {
+	.verySmallBlockMixed {
+		display: inline-block;
+		width: 32%;
+		height: 40px;
+		margin: 9px;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 1200px) {
+	.verySmallBlockMixed {
+		display: inline-block;
+		width: 35%;
+		height: 40px;
+		margin: 9px;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 1400px) {
+	.verySmallBlockMixed {
+		display: inline-block;
+		width: 37%;
+		height: 40px;
+		margin: 9px;
+		margin-bottom: 20px;
+	}
+}
+
+.verySmallBlockDivMixed {
+	width: 100%;
+	height: 90%;
+	display: inline-block;
+	vertical-align: top;
+}
+
+.verySmallBlockDiv {
+	width: 16%;
+	height: 90%;
+	display: inline-block;
+	vertical-align: top;
+}
+
+@media (min-width: 576px) {
+	.verySmallBlockDiv {
+		width: 11%;
+		height: 90%;
+		display: inline-block;
+		vertical-align: top;
+	}
+}
+
+@media (min-width: 768px) {
+	.verySmallBlockDiv {
+		width: 9%;
+		height: 90%;
+		display: inline-block;
+		vertical-align: top;
+	}
+}
+
+@media (min-width: 992px) {
+	.verySmallBlockDiv {
+		width: 6%;
+		height: 90%;
+		display: inline-block;
+		vertical-align: top;
+	}
+}
+
+.mediumBlockNew {
+	display: inline-block;
+	width: 85%;
+	height: 110px;
+	margin: 7px;
+	margin-bottom: 20px;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+@media (min-width: 768px) {
+	.mediumBlockNew {
+		display: inline-block;
+		width: 85%;
+		height: 117px;
+		margin: 7px;
+		margin-bottom: 20px;
+		text-overflow: ellipsis;
+		overflow: hidden;
+	}
+}
+
+.GinormousBlockNew {
+	height: 200px;
+	width: 94%;
+	margin: 10px;
+	display: inline-block;
+}
+
+@media (min-width: 576px) {
+	.GinormousBlockNew {
+		height: 190px;
+		width: 96%;
+		margin: 10px;
+		display: inline-block;
+	}
+}
+
+@media (min-width: 992px) {
+	.GinormousBlockNew {
+		height: 190px;
+		width: 83%;
+		margin: 10px;
+		display: inline-block;
+	}
+}
+
+.smallBlockNew:hover {
+	width: 200px;
+	height: 150px;
+	color: black;
+	text-overflow: ellipsis;
+	overflow: hidden;
+
+
+}
+
+.smallBlockNew {
+	display: inline-block;
+	width: 85%;
+	height: 40px;
+	margin: 9px;
+	margin-bottom: 10px;
+	transition: width .4s, height .4s, transform .4s;
+	color: transparent;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+@media (min-width: 768px) {
+	.smallBlockNew {
+		display: inline-block;
+		width: 85%;
+		height: 40px;
+		margin: 9px;
+		margin-bottom: 20px;
+	}
+}
+
+.mediumBlockDiv {
+	width: 35%;
+	height: 90%;
+	vertical-align: top;
+	display: inline-block;
+}
+
+@media (min-width: 576px) {
+	.mediumBlockDiv {
+		width: 24%;
+		height: 90%;
+		vertical-align: top;
+		display: inline-block;
+	}
+}
+
+@media (min-width: 768px) {
+	.mediumBlockDiv {
+		width: 19%;
+		height: 90%;
+		vertical-align: top;
+		display: inline-block;
+	}
+}
+
+@media (min-width: 992px) {
+	.mediumBlockDiv {
+		width: 13%;
+		height: 90%;
+		vertical-align: top;
+		display: inline-block;
+	}
+}
+
+.bigBlockNew {
+	display: inline-block;
+	width: 14%;
+	height: 170px;
+	margin: 10px;
+	vertical-align: top;
+	margin-bottom: 20px;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+@media (min-width: 576px) {
+	.bigBlockNew {
+		display: inline-block;
+		width: 14%;
+		height: 170px;
+		margin: 10px;
+		vertical-align: top;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 768px) {
+	.bigBlockNew {
+		display: inline-block;
+		width: 14%;
+		height: 190px;
+		margin: 10px;
+		vertical-align: top;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 768px) {
+	.bigBlockNew {
+		display: inline-block;
+		width: 18%;
+		height: 190px;
+		margin: 10px;
+		vertical-align: top;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 992px) {
+	.bigBlockNew {
+		display: inline-block;
+		width: 13%;
+		height: 190px;
+		margin: 10px;
+		vertical-align: top;
+		margin-bottom: 20px;
+	}
+}
+
+.veryBigBlockNew {
+	display: inline-block;
+	width: 42%;
+	height: 190px;
+	margin: 10px;
+	vertical-align: top;
+	margin-bottom: 20px;
+}
+
+@media (min-width: 576px) {
+	.veryBigBlockNew {
+		display: inline-block;
+		width: 35%;
+		height: 190px;
+		margin: 10px;
+		vertical-align: top;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 768px) {
+	.veryBigBlockNew {
+		display: inline-block;
+		width: 30%;
+		height: 190px;
+		margin: 10px;
+		vertical-align: top;
+		margin-bottom: 20px;
+	}
+}
+
+@media (min-width: 992px) {
+	.veryBigBlockNew {
+		display: inline-block;
+		width: 23%;
+		height: 190px;
+		margin: 10px;
+		vertical-align: top;
+		margin-bottom: 20px;
+	}
+}
+

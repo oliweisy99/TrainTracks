@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block base %}
+	{% load static %}
+
+
+	<div>
+		<div class="row" style="width: 80%;margin: auto;margin-top: 33px;margin-bottom: 33px;">
+			<div class="col" style="text-align: center;">
+				<h1><strong>TrainTracks.</strong><br></h1>
+				<h3>An app that <em>guarantees</em> <span style="text-decoration: underline;">you</span>&nbsp;achieve
+					your goal.</h3><img class="img-fluid" src="{% static 'media/trainTrack2.png' %}">
+				<h3 style="font-size: 33px;">Get on Track.<br></h3>
+				<h1 style="margin-top: 16px;">Use <strong>TrainTracks</strong> today!</h1>
+				<div class="row" style="width: 60%;margin: auto;padding-top: 20px;padding-bottom: 20px;">
+					<div class="col" style="text-align: center;"><a class="btn btn-lg" role="button"
+					                                                style="background: rgb(255,236,185);color: rgb(0,0,0);"
+					                                                href="{% url 'user:signup' %}">Sign Up</a></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div style="background: rgb(255,221,130);color: rgb(255,255,255);text-align: center;">
+		<div class="row" style="width: 60%;margin: auto;padding-top: 30px;padding-bottom: 30px;">
+			<div class="col-sm-12 col-md-6 align-self-xl-center" style="text-align: left;color: rgb(0,0,0);">
+				<h3 style="margin-bottom: 12px;"><i class="fa fa-check-square-o"></i>&nbsp;Get an A*</h3>
+				<h3 style="margin-bottom: 12px;"><i class="fa fa-check-square-o"></i>&nbsp;Complete my assignment</h3>
+				<h3 style="margin-bottom: 12px;"><i class="fa fa-check-square-o"></i>&nbsp;Finish writing my book</h3>
+				<h3 style="margin-bottom: 12px;"><i class="fa fa-check-square-o"></i>&nbsp;Get above 70% in my
+					assignment</h3>
+				<h3 style="margin-bottom: 12px;"><i class="fa fa-check-square-o"></i>&nbsp;Beat my personal best at the
+					gym&nbsp;</h3>
+				<h3><i class="fa fa-check-square-o"></i>&nbsp;Get first class honours</h3>
+			</div>
+			<div class="col align-self-xl-center">
+				<img class="rounded img-fluid" src="{% static 'media/achievement.png' %}"></div>
+		</div>
+	</div>
+	<div style="background: #f7f7f7;color: rgb(0,0,0);text-align: center;">
+		<div class="row" style="width: 60%;margin: auto;padding-top: 20px;padding-bottom: 20px;margin-top: 40px;">
+			<div class="col-md-12 col-lg-12 col-xl-6 align-self-xl-center" style="text-align: left;">
+				<h2><i class="fa fa-cog"></i>&nbsp;&nbsp;<em>A.I.</em>&nbsp;that continually learns <span
+						style="text-decoration: underline;">your</span> habits to keep you on track.<br></h2>
+				<h2><i class="fa fa-cog"></i>&nbsp;<em>A.I.</em>&nbsp;that adapts to <span
+						style="text-decoration: underline;">your</span> behaviour to keep you focused.<br></h2>
+				<h2><i class="fa fa-cog"></i>&nbsp;&nbsp;Creates&nbsp;<em><span style="text-decoration: underline;">smart</span></em>&nbspsuggestions
+					to maximise success.<br></h2>
+				<h2></h2>
+			</div>
+			<div class="col">
+				<img class="rounded img-fluid" src="{% static 'media/AI1.png' %}">
+			</div>
+		</div>
+		<div style="width: 51%;margin: auto;height: 2px;background: #000000;border-radius: 201px;margin-top: 45px;"></div>
+		<div class="row" style="width: 60%;margin: auto;padding-top: 20px;padding-bottom: 20px;margin-top: 45px;">
+			<div class="col-md-12 col-lg-6">
+				<img class="rounded img-fluid" src="{% static 'media/AI2.webp' %}">
+			</div>
+			<div class="col align-self-xl-center" style="text-align: left;">
+				<h2><i class="fa fa-check-circle"></i>&nbsp;Fully personalised to <span
+						style="text-decoration: underline;">your</span>&nbsp;needs.<br></h2>
+				<h2><i class="fa fa-check-circle"></i>&nbsp;Easy to follow plan.<br></h2>
+				<h2><i class="fa fa-check-circle"></i>&nbsp;Monitored stage by stage.</h2>
+				<h2><i class="fa fa-check-circle"></i>&nbsp;Stay updated with <span style="text-decoration: underline;">your</span>
+					progress with our visualisation tools.</h2>
+			</div>
+		</div>
+		<div class="row" style="width: 60%;margin: auto;padding-top: 20px;padding-bottom: 20px;">
+			<div class="col" style="text-align: center;margin-top: 15px;">
+				<h1>You cannot fail with <strong>TrainTracks</strong>.</h1>
+				<div class="col" style="text-align: center;"><a class="btn btn-lg" role="button"
+				                                                style="background: rgb(255,236,185);color: rgb(0,0,0);"
+				                                                href="{% url 'user:signup' %}">Sign Up</a></div>
+			</div>
+		</div>
+	</div>
+
+
+
+
+
+{% endblock %}
+

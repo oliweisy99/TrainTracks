@@ -1,0 +1,56 @@
+from django.urls import path
+
+
+from . import views
+
+app_name = 'agile'
+
+urlpatterns = [
+    path('board/', views.BackLogPageView, name='board'),
+    path('taskBoard/', views.TaskBoardPage, name='taskBoard'),
+    path('fetchTask/<int:pk>/', views.getTaskById, name='getTaskById'),
+    path('fetchComments/<int:pk>/', views.getTaskComments, name='getCommentsByTaskId'),
+    path('addComment/', views.addTaskComment, name='addTaskComment'),
+    path('update/task/<int:pk>/', views.UpdateTaskView.as_view(), name='updateTask'),
+    path('delete/task/<int:pk>/', views.DeleteTaskView.as_view(), name='deleteTask'),
+    path('update/epic/<int:pk>/', views.UpdateEpicView.as_view(), name='updateEpic'),
+    path('delete/epic/<int:pk>/', views.DeleteEpicView.as_view(), name='deleteEpic'),
+    path('deletecomment/', views.deleteComment, name='deleteComment'),
+    path('updateComment/', views.updateComment, name='updateComment'),
+    path('changeState/', views.setTaskState, name='changeState'),
+    path('changeRepeatable/', views.setTaskRepeatable, name='changeRepeatable'),
+    path('changePriority/', views.setTaskPriority, name='changePriority'),
+    path('changeStory/', views.setTaskStory, name='changeStory'),
+    path('changeTimeEstimate/', views.setTaskTimeEstimate, name='changeTimeEstimate'),
+    path('changeTOD/', views.setTaskTOD, name='changeTOD'),
+    path('changeEpic/', views.setTaskEpic, name='changeEpic'),
+    path('changeDate/', views.setTaskDueDate, name='changeDueDate'),
+    path('changeSprint/', views.setTaskSprintAsync, name='changeSprintAsync'),
+    path('changeDesc/', views.setTaskDesc, name='changeDesc'),
+    path('getSprintData/', views.getSprintData, name='getSprintData'),
+    path('calculateSprintPoints/<sprintId>/', views.calculateSprintPoints, name='calculateSprintPoints'),
+    path('setTaskSprint/<taskId>/<sprintId>/', views.setTaskSprint, name='setTaskSprint'),
+    path('getTaskSprintTitle/<sprintId>/', views.getCurrentSprintTitle, name='getCurrentSprintTitle'),
+    path('storyStarted/<int:pk>/', views.setStoryStarted, name='setStoryStarted'),
+    path('storyReset/<int:pk>/', views.setStoryReset, name='setStoryReset'),
+    path('storyComplete/<int:pk>/', views.setStoryComplete, name='setStoryCompleted'),
+    path('commonTasks/<int:pk>/', views.checkSimilarStory, name='checkSimilarTasks'),
+    path('adjustTimeEstimate/', views.adjustTimeEstimate, name='adjustTimeEstimate'),
+    path('adjustTimeOfDay/', views.adjustTimeOfDay, name='adjustTimeOfDay'),
+    path('adjustTimeOfDayYes/', views.adjustTimeOfDayYes, name='adjustTimeOfDayYes'),
+    path('timeOfDayAdjust/', views.timeOfDayAdjust, name='timeOfDayAdjust'),
+    path('adjustPriority/', views.adjustPriority, name='adjustPriority'),
+    path('openCount/<int:pk>/', views.openCount, name='openCount'),
+    path('getTimerValue/<int:pk>/', views.getTimerValue, name='getTimerValue'),
+    path('getCheckListValue/<int:pk>/', views.getCheckListValue, name='getCheckListValue'),
+    path('adjustStateYes/', views.adjustStateYes, name='adjustStateYes'),
+    path('moveIncompleteTasks/<sprintId>/', views.moveIncompleteTasks, name='moveIncompleteTasks'),
+    path('openBurnDown/<sprintId>/<collect>/', views.burnDownCharts, name='burnDownCharts'),
+    path('getTasksToSuggestions/<sprintId>/', views.getTasksToSuggestions, name='getTasksToSuggest'),
+    path('calculateNonSprintPoints/', views.calculateNonSprintPoints, name='calculateNonSprintPoints'),
+    path('addCheckListTask/', views.addCheckListTask, name='addCheckListTask'),
+    path('deleteCheckListTask/', views.deleteCheckListTask, name='deleteCheckListTask'),
+    path('getCheckListTasks/<int:pk>/', views.getCheckListTasks, name='getCheckListTasks'),
+    path('tickCheckListTask/', views.tickCheckListTask, name='tickCheckListTask'),
+
+]

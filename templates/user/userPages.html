@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block base %}
+	{% load static %}
+
+	<section
+			style="height: 7vh;border: 2px solid #ededed;border-top-width: 0px;border-right-width: 0px;border-left-width: 0px;">
+		<h2 class="text-center" style="margin-top: 11px;"><strong>Welcome Message</strong></h2>
+	</section>
+	<section style="height: 100%;margin-bottom: 30px;">
+		<div class="row d-flex justify-content-center" style="margin: auto;margin-top: 26px;width: 90%;">
+			<div class="col-12 col-md-4 text-center" style="text-align: center;padding-bottom: 10px;padding-top: 10px;">
+				<div style="border: 2px solid rgba(255,200,50,0.5);border-radius: 5px;box-shadow: 0px 0px 20px 1px rgb(231,231,231);padding: 15px;">
+					<h3 style="text-align: center;">Login&nbsp;</h3>
+					<div style="height: 1px;background: #ffc832;"></div>
+					<input class="form-control-plaintext" type="text" value="Email" readonly=""
+					       style="margin-top: 11px;"><input class="form-control-plaintext" type="text" value="Password"
+					                                        readonly="">
+					<div>
+						<h6 style="text-align: center;">Or</h6>
+					</div>
+					<button class="btn" type="button"
+					        style="margin-top: 10px;width: 100%;font-size: 20px;background: rgb(255,236,185);">
+						<strong><em>Google</em></strong></button>
+					<a class="btn" role="button"
+					   style="margin-top: 10px;width: 100%;font-size: 20px;background: rgb(255,236,185);"
+					   href="epicsPage.html"><strong><em>Login</em></strong></a>
+				</div>
+			</div>
+		</div>
+		<div class="row d-flex justify-content-center" style="margin: auto;margin-top: 26px;width: 90%;">
+			<div class="col-12 col-md-4 text-center" style="text-align: center;padding-bottom: 10px;padding-top: 10px;">
+				<div style="border: 2px solid rgba(255,200,50,0.5);border-radius: 5px;box-shadow: 0px 0px 20px 1px rgb(231,231,231);padding: 15px;">
+					<h3 style="text-align: center;">Signup</h3>
+					<div style="height: 1px;background: #ffc832;"></div>
+					<input class="form-control-plaintext" type="text" value="Name" readonly=""
+					       style="margin-top: 11px;"><input class="form-control-plaintext" type="text" value="Email"
+					                                        readonly=""><input class="form-control-plaintext"
+					                                                           type="text" value="Password" readonly=""><input
+						class="form-control-plaintext" type="text" value="Confirm Password" readonly="">
+					<div>
+						<h6 style="text-align: center;">Or</h6>
+					</div>
+					<button class="btn" type="button"
+					        style="margin-top: 10px;width: 100%;font-size: 20px;background: rgb(255,236,185);">
+						<strong><em>Google</em></strong></button>
+					<button class="btn" type="button"
+					        style="margin-top: 10px;width: 100%;font-size: 20px;background: rgb(255,236,185);">
+						<strong><em>Sign up</em></strong></button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+{% endblock %}

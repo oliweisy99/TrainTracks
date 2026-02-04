@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block base %}
+	{% load static %}
+	{% load bootstrap4 %}
+	{% load crispy_forms_field %}
+	{% load crispy_forms_tags %}
+	{% load crispy_forms_filters %}
+	{% load i18n %}
+
+	<section style="height: 100%;margin-bottom: 30px;">
+		<div class="row d-flex justify-content-center" style="margin: auto;margin-top: 26px;width: 90%;">
+			<div class="col-12 col-md-4 text-start" style="text-align: center;padding-bottom: 10px;padding-top: 10px;">
+				<div style="border: 2px solid rgba(255,200,50,0.5);border-radius: 5px;box-shadow: 0px 0px 20px 1px rgb(231,231,231);padding: 15px; background: #ffffff">
+					<h3 style="text-align: center;">Delete profile</h3>
+					<div style="height: 1px;background: #ffc832;"></div>
+					<form method="post">
+						{% csrf_token %}
+						<div class="form-row d-flex">
+							Are you sure you want to delete your account?
+						</div>
+						<div class="col-12 offset-lg-0 form-template-col" style="text-align: center;">
+							<a href="{% url 'home' %}" style="color: red;">Cancel</a>
+						</div>
+						<input style="margin-top: 10px;width: 100%;font-size: 20px;background: rgb(255,236,185); font-weight: bold "
+						       class="btn my-button" type="submit" value="Delete">
+						<div style=" margin-top: 10px; height: 1px;background: #ffc832;"></div>
+					</form>
+
+				</div>
+			</div>
+		</div>
+	</section>
+
+{% endblock %}

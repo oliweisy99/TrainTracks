@@ -1,0 +1,245 @@
+.navbar-styles {
+	background: #f9bfc1;
+	color: white;
+}
+
+.draggable {
+	cursor: move;
+	opacity: 1;
+}
+
+.draggable.dragging {
+	opacity: .5;
+}
+
+.blockStyle {
+	background: rgb(255, 236, 185);
+	border-radius: 10px;
+	border-style: dotted;
+	border-color: rgb(201, 201, 201);
+}
+
+.blockHeader {
+	width: 90%;
+	height: 90%;
+	padding: 1%;
+	margin: 5%;
+
+}
+
+@media (min-width: 576px) {
+	.blockHeader {
+		width: 90%;
+		height: 90%;
+		margin: 0% 5% 5% 5%;
+		padding: 1%;
+
+	}
+}
+
+.blockDiv {
+	width: 90%;
+	height: 90%;
+	padding: 1%;
+	overflow: auto;
+	margin: 5%;
+	padding-bottom: 50px;
+}
+
+@media (min-width: 576px) {
+	.blockDiv {
+		width: 90%;
+		height: 90%;
+		margin: 0% 5% 5% 5%;
+		padding: 1%;
+		overflow: auto;
+		padding-bottom: 50px;
+	}
+}
+
+.GinormousBlock {
+	height: 275px;
+	width: 92%;
+	margin: 15px;
+	display: inline-block;
+}
+
+@media (min-width: 576px) {
+	.GinormousBlock {
+		height: 275px;
+		width: 94%;
+		margin: 15px;
+		display: inline-block;
+	}
+}
+
+@media (min-width: 768px) {
+	.GinormousBlock {
+		height: 300px;
+		width: 85%;
+		margin: 15px;
+		display: inline-block;
+	}
+}
+
+.veryBigBlock {
+	display: inline-block;
+	width: 92%;
+	height: 75px;
+	margin: 15px;
+}
+
+@media (min-width: 576px) {
+	.veryBigBlock {
+		display: inline-block;
+		width: 94%;
+		height: 75px;
+		margin: 15px;
+	}
+}
+
+@media (min-width: 768px) {
+	.veryBigBlock {
+		display: inline-block;
+		width: 22%;
+		height: 175px;
+		margin: 20px;
+	}
+}
+
+@media (min-width: 992px) {
+	.veryBigBlock {
+		display: inline-block;
+		width: 23%;
+		height: 175px;
+		margin: 15px;
+	}
+}
+
+.bigBlock {
+	display: inline-block;
+	width: 42%;
+	height: 75px;
+	margin: 12px;
+}
+
+@media (min-width: 576px) {
+	.bigBlock {
+		display: inline-block;
+		width: 44%;
+		height: 75px;
+		margin: 15px;
+	}
+}
+
+@media (min-width: 768px) {
+	.bigBlock {
+		display: inline-block;
+		width: 11%;
+		height: 175px;
+		margin: 14px;
+	}
+}
+
+.mediumBlock {
+	display: inline-block;
+	width: 15%;
+	height: 75px;
+	margin: 15px;
+}
+
+@media (min-width: 576px) {
+	.mediumBlock {
+		display: inline-block;
+		width: 19%;
+		height: 75px;
+		margin: 15px;
+	}
+}
+
+@media (min-width: 768px) {
+	.mediumBlock {
+		display: inline-block;
+		width: 11%;
+		height: 87.5px;
+		margin: 15px;
+	}
+}
+
+
+
+.smallBlock {
+	display: inline-block;
+	width: 15%;
+	height: 37.5px;
+	margin: 15px;
+}
+
+@media (min-width: 576px) {
+	.smallBlock {
+		display: inline-block;
+		width: 19%;
+		height: 37.5px;
+		margin: 15px;
+	}
+}
+
+@media (min-width: 768px) {
+	.smallBlock {
+		display: inline-block;
+		width: 11%;
+		height: 44px;
+		margin: 14px;
+
+	}
+}
+
+
+.verySmallBlock {
+	display: inline-block;
+	width: 8%;
+	height: 44px;
+	margin: 9px;
+
+}
+
+@media (min-width: 576px) {
+	.verySmallBlock {
+		display: inline-block;
+		width: 7%;
+		height: 44px;
+		margin: 13px;
+
+	}
+}
+
+@media (min-width: 768px) {
+	.verySmallBlock {
+		display: inline-block;
+		width: 4%;
+		height: 44px;
+		margin: 13px;
+
+	}
+}
+
+@media (min-width: 768px) {
+	.verySmallBlock {
+		display: inline-block;
+		width: 5%;
+		height: 44px;
+		margin: 9px;
+
+	}
+}
+
+@media (min-width: 1200px) {
+	.verySmallBlock {
+		display: inline-block;
+		width: 5%;
+		height: 44px;
+		margin: 13px;
+
+	}
+}
+

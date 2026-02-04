@@ -1,0 +1,94 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+	<title>Designs</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Archivo+Black&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Autour+One&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Bangers&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Bungee+Shade&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cinzel&amp;display=swap">
+	<link rel="stylesheet" href="{% static 'bootstrap/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'css/styles.css' %}" type="text/css">
+	<link rel="stylesheet" href="{% static 'css/taskBoardStyles.css' %}" type="text/css">
+	<link rel="stylesheet" href="{% static 'css/newStyle.css' %}" type="text/css">
+	<link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}" type="text/css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="{% static 'bootstrap/js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'bootstrap/js/bs-init.js' %}"></script>
+	<script src="{% static 'jquery/jquery-1.11.0.min.js' %}"></script>
+	<script src="{% static 'jquery/jquery.min.js' %}"></script>
+
+
+	<script src="{% static 'js/declarations.js' %}" defer></script>
+	<script src="{% static 'js/pointSystem.js' %}" defer></script>
+	<script src="{% static 'js/adjustingFunctionality.js' %}" defer></script>
+	<script src="{% static 'js/blockArrangement.js' %}" defer></script>
+	<script src="{% static 'js/dragFunctionality.js' %}" defer></script>
+	<script src="{% static 'js/tasks.js' %}" defer></script>
+	<script src="{% static 'js/comments.js' %}" defer></script>
+	<script src="{% static 'js/mobileSpecific.js' %}" defer></script>
+	<script src="{% static 'js/burnDown.js' %}" defer></script>
+
+
+</head>
+
+
+<body style="background: #f7f7f7;">
+
+
+<nav class="navbar navbar-dark navbar-expand-md d-flex justify-content-center navbar-styles"
+     style="background: rgb(255,236,185);text-align: center;">
+	<div class="container-fluid">
+		{% if user.is_authenticated %}
+			<a class="navbar-brand" href="{% url 'agile:board' %}"
+			   style="color: rgb(0,0,0);"><strong>TrainTracks</strong></a>
+		{% else %}
+			<a class="navbar-brand" href="{% url 'home' %}" style="color: rgb(0,0,0);"><strong>TrainTracks</strong></a>
+		{% endif %}
+
+		<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navcol-1"><span
+				class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+		<div id="navcol-1" class="collapse navbar-collapse">
+
+			<ul class="navbar-nav">
+				{% if user.is_authenticated %}
+					<li class="nav-item"><a class="nav-link active" href="{% url 'agile:board' %}"
+					                        style="color: rgb(0,0,0);"><strong>Board</strong></a></li>
+
+				{% else %}
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:signin' %}"
+					                        style="color: rgb(0,0,0);"><strong>Login</strong></a></li>
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:signup' %}"
+					                        style="color: rgb(0,0,0);"><strong>Sign Up</strong></a></li>
+				{% endif %}
+
+			</ul>
+			{% if user.is_authenticated %}
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:logout' %}"
+					                        style="color: rgb(0,0,0);"><strong>Logout</strong></a></li>
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:update' pk=user.pk %}"
+					                        style="color: rgba(0,0,0,0.55);"><i
+							class="fa fa-user"></i></a></li>
+
+
+				</ul>
+			{% endif %}
+		</div>
+	</div>
+</nav>
+
+{% block base %}
+
+
+{% endblock %}
+
+
+</body>
+
+</html>

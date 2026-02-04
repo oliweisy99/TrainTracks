@@ -1,0 +1,574 @@
+{% extends "base.html" %}
+
+{% block base %}
+	{% load static %}
+	{% load bootstrap4 %}
+	{% load crispy_forms_field %}
+	{% load crispy_forms_tags %}
+	{% load crispy_forms_filters %}
+	{% load i18n %}
+
+	{% if openModalHtml %}
+		{{ openModalHtml|safe }}
+	{% endif %}
+	<script src="{% static 'js/sprintFunctionality.js' %}" defer></script>
+	<div aria-live="polite" aria-atomic="true" class="position-relative">
+		<form action="" method="post">
+			{% csrf_token %}
+			<div class="toast-container top-0 end-0 p-3" id="toastContainer" style="z-index: 90">
+
+			</div>
+		</form>
+	</div>
+	<div class="text-center"
+	     style="background: #fefefe;padding-top: 30px;padding-bottom: 50px;border: 5px solid rgb(213,213,213);border-right-width: 0px;border-left-width: 0px;margin-bottom: 0px;">
+		<button id="points" class="btn text-center " type="button"
+		        style="font-size: 18px; margin-top: -20px; margin-bottom: 20px;"
+		        onclick="openBurnDown()">
+			<strong><em>Total Points:</em></strong>
+			<span class="badge text-bg-dark" id="pointNum">&nbsp</span>&nbsp
+			<strong style=""><em>Points Achieved:</em></strong>
+			<span class="badge text-bg-dark" id="pointMaxText">&nbsp</span>&nbsp
+			<strong><em>Velocity:</em></strong>
+			<span class="badge text-bg-dark" id="velocityNum"></span>
+		</button>
+		<button id="MobileEdit" class="btn text-center" type="button" onclick="editTasksForMobile()"
+		        style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px; display: none"><strong><em>Move
+			Tasks
+		</em></strong>
+		</button>
+
+
+		<div class="row" style="padding: 5px;margin-left: 0px;margin-right: 0px;">
+			<div class="col">
+				<h2 class="text-center" style="margin-top: 11px;">
+
+					<strong id="currentSprint">
+						<div style="" class="hidden spinner-border justify-content-center align-content-center "
+						     role="status" id="SprintSpinner">
+							<span class="sr-only hidden">Loading...</span>
+						</div>
+					</strong></h2>
+			</div>
+		</div>
+		<div class="d-flex justify-content-center" style="margin-bottom: 15px;">
+			<button class="btn" type="button" onclick="backSprint()" id="sprintBackwards"
+			        style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px;">
+				<strong><i class="fa fa-arrow-circle-left float-start"
+				           style="font-size: 22px; "></i></strong></button>
+			<button class="btn" type="button" onclick="todaySprint()"
+			        style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px;">
+				<strong>Today</strong></button>
+			<button class="btn" type="button" onclick="forwardSprint()" id="sprintForwards"
+			        style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px;">
+				<strong><i class="fa fa-arrow-circle-right float-end"
+				           style="font-size: 22px;"></i></strong></button>
+		</div>
+
+
+		<div class="text-start blockDiv" id="allSprintTasksArea"
+		     style="border-radius: 10px;border: 2px dotted rgb(160,160,160);margin-top: 33px;margin-bottom: 0px;">
+
+
+			{% for sprintHTMLTask in sprintHTMLTasks %}
+				{{ sprintHTMLTask|safe }}
+			{% endfor %}
+
+		</div>
+	</div>
+
+	<div style="border-radius: 10px;border: 2px dotted rgb(160,160,160);margin-top: 33px;margin-bottom: 20px;"
+	     class="text-start blockDiv" id="allTasksArea">
+
+		{% for htmlTask in htmlTasks %}
+			{{ htmlTask|safe }}
+		{% endfor %}
+	</div>
+	<div class="d-flex justify-content-center" style="margin-bottom: 10px; ">
+		<button data-bs-toggle="modal" data-bs-target="#Add-Task" class="btn" type="button"
+		        style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px;">
+			<strong><em><i class="fa fa-plus-circle"></i>&nbsp;Story</em></strong></button>
+		<button data-bs-toggle="modal" data-bs-target="#Add-Epic" class="btn" type="button"
+		        style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px;">
+			<strong><em><i class="fa fa-plus-circle"></i>&nbsp;Epic</em></strong></button>
+
+	</div>
+	<div class="d-flex justify-content-center" style="margin-bottom: 22px; ">
+		<a onmouseover="this.style.textDecoration='underline'; this.style.cursor='pointer'"
+		   onmouseleave="this.style.textDecoration=''; this.style.cursor='default'"
+		   data-bs-toggle="modal" data-bs-target="#Edit-Epics">Edit Epics</a>
+	</div>
+
+	<div class="modal fade" role="dialog" tabindex="-1" id="Edit-Epics">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<form action="" method="post">
+					{% csrf_token %}
+					<div class="modal-header">
+						<h4 class="modal-title">Edit Epics</h4>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body" style="padding: 30px;">
+
+						{% for epic in allEpics %}
+							<div class="row" style="padding: 10px;">
+								<div class="col-7">
+									{{ epic.title }}
+								</div>
+								{#							<div class="col-5">#}
+								{#								{{ addEpicForm.dueDate|as_crispy_field }}#}
+								{#							</div>#}
+								<div class="col-5 d-flex" style="">
+									<a style="margin-right: 10px;" class="btn btn-secondary"
+									   href="{% url 'agile:updateEpic' pk=epic.id %}">Update</a>
+									<a style="margin-right: 10px;" class="btn btn-warning"
+									   href="{% url 'agile:deleteEpic' pk=epic.id %}">Delete</a>
+
+								</div>
+							</div>
+
+
+						{% endfor %}
+
+
+					</div>
+					<div class="modal-footer" style="padding: 20px;">
+						<button class="btn btn-light" type="button" data-bs-dismiss="modal">Close</button>
+						<input class="btn btn-secondary" type="submit" name="AddEpic" value="Add"></div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" role="dialog" tabindex="-1" id="Add-Epic">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<form action="" method="post">
+					{% csrf_token %}
+					<div class="modal-header">
+						<h4 class="modal-title">Add Epic</h4>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body" style="padding: 30px;">
+						<div class="row">
+							<div class="col-10">
+								{{ addEpicForm.title|as_crispy_field }}
+							</div>
+							{#							<div class="col-5">#}
+							{#								{{ addEpicForm.dueDate|as_crispy_field }}#}
+							{#							</div>#}
+							<div class="col-2" style="margin-top: 22.5px;">
+								<label>
+									<input type="color" name="colour" class="form-control form-control-color">
+								</label>
+							</div>
+						</div>
+						<br>
+						{{ addEpicForm.description|as_crispy_field }}
+						<div class="row">
+							<div class="col">
+								<br>
+								<h6>Add Tasks to Epic:</h6>
+
+								{% for task in allNonEpicTasks %}
+									<div class="form-check" id="epic{{ task.id }}">
+										<input id="input{{ task.id }}" name="epicTasksToAdd{{ task.id }}"
+										       type="checkbox" class="form-check-input" value="{{ task.id }}">
+										<label class="form-check-label"
+										       for="input{{ task.id }}">{{ task.title }}</label>
+									</div>
+								{% endfor %}
+
+
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer" style="padding: 20px;">
+						<button class="btn btn-light" type="button" data-bs-dismiss="modal">Close</button>
+						<input class="btn btn-secondary" type="submit" name="AddEpic" value="Add"></div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" role="dialog" tabindex="-1" id="Add-Task">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<form action="" method="post" novalidate>
+					{% csrf_token %}
+
+					<div class="modal-header">
+						<h4 class="modal-title">Add Story</h4>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+
+					<div class="modal-body" style="padding: 30px;">
+						<div class="row">
+							<div class="col-12">
+								{{ addTaskForm.epic|as_crispy_field }}
+							</div>
+						</div>
+						<div class="row" style="margin-top: 10px;">
+							<div class="col">
+								{{ addTaskForm.title|as_crispy_field }}
+							</div>
+						</div>
+						<div class="row" style="margin-top: 10px;">
+							<div class="col">
+								{{ addTaskForm.dueDate|as_crispy_field }}
+							</div>
+							<div class="col">
+								{{ addTaskForm.sprint|as_crispy_field }}
+							</div>
+						</div>
+						<div class="row" style="margin-top: 10px;">
+							<div class="col-12">
+								{{ addTaskForm.description|as_crispy_field }}
+
+							</div>
+
+						</div>
+						<div class="row" style="margin-top: 10px">
+							<div class="col-6">
+								{{ addTaskForm.priority|as_crispy_field }}
+							</div>
+							<div class="col-6">
+								{{ addTaskForm.timeEstimate|as_crispy_field }}
+							</div>
+						</div>
+						<div class="row" style="margin-top: 10px">
+							<div class="col-6" style="">
+								{{ addTaskForm.timeOfDay|as_crispy_field }}
+							</div>
+							<div class="col-6">
+								{{ addTaskForm.storyType|as_crispy_field }}
+							</div>
+
+						</div>
+
+					</div>
+					<div class="modal-footer" style="padding: 20px;">
+						{{ addTaskForm.non_field_errors }}
+						<button class="btn btn-light" type="button" data-bs-dismiss="modal">Close</button>
+						<input type="submit" class="btn btn-secondary" value="Add" name="AddTask"></div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade" role="dialog" tabindex="-1" id="View-Task">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title" id="View-Task-Title"></h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body" style="padding: 30px;">
+					<div class="shadow-sm adjustmentBox" id="alertDiv" style="display: none">
+
+					</div>
+					<form action="" method="post" style="display: none"
+					      id="stateAdjustment" class="shadow-sm adjustmentBox">
+						<button type="button" class="btn-close float-end"
+						        onclick="document.getElementById('stateAdjustment').style.display = 'none'"></button>
+
+						{% csrf_token %}
+						<div class="form-group" id="stateAdjustmentButtonDiv">
+
+						</div>
+					</form>
+					<form action="" method="post" style="display: none"
+					      id="prioritySuggestion" class="shadow-sm adjustmentBox">
+						<button type="button" class="btn-close float-end"
+						        onclick="document.getElementById('prioritySuggestion').style.display = 'none'"></button>
+
+						{% csrf_token %}
+						<div class="form-group" id="prioritySuggestionButtonDiv">
+
+						</div>
+					</form>
+					<form action="" method="post" class="shadow-sm adjustmentBox"
+					      id="suggestion" style="display: none">
+						<button type="button" class="btn-close float-end"
+						        onclick="document.getElementById('suggestion').style.display = 'none'"></button>
+
+						{% csrf_token %}
+						<div class="form-group" id="suggestionButtonDiv">
+
+						</div>
+					</form>
+					<form action="" method="post" style="margin-bottom: 10px;">
+						{% csrf_token %}
+						<div id="div_id_priority" class="form-group">
+							<h6 style="margin-right:15px; margin-top: 5px;"><strong>Epic:</strong></h6>
+							{#							<label class="hidden"for="stateSelect"><strong>State:</strong></label>#}
+							<select name="priority" class="select form-control" id="epicSelect">
+
+
+							</select>
+
+						</div>
+					</form>
+					<form action="" method="post" style="">
+						{% csrf_token %}
+						<div id="div_id_priority" class="form-group">
+							<h6 style="margin-right:15px; margin-top: 5px;"><strong>State:</strong></h6>
+							{#							<label class="hidden"for="stateSelect"><strong>State:</strong></label>#}
+							<select name="priority" class="select form-control" id="stateSelect">
+								<option value="null">---------</option>
+								<option value="To Do">To Do</option>
+								<option value="In Progress">In Progress</option>
+								<option value="To Review">To Review</option>
+								<option value="Complete">Complete</option>
+							</select>
+
+						</div>
+					</form>
+					<h6 style="margin-top: 20px;"><strong>Description:</strong></h6>
+					<p style="margin-top: 10px;" id="View-Task-Description"></p>
+
+					<div class="row">
+						<div class="col">
+							<h6><strong>Due:</strong></h6>
+							<p id="View-Task-DueDate"></p>
+						</div>
+						<div class="col-6">
+							<h6><strong>Sprint:</strong></h6>
+							<p id="View-Task-Sprint"></p>
+						</div>
+
+					</div>
+					<div class="row">
+						<div class="col-6" style="margin-bottom: 15px">
+							<h6><strong>Time of Day Preference:</strong></h6>
+							<form action="" method="post">
+								{% csrf_token %}
+								<div id="div_id_priority" class="form-group">
+									<div class="">
+										<label class="hidden" style="display: none" for="todSelect"></label>
+										<select name="priority" class="select form-control" id="todSelect">
+											<option value="null">---------</option>
+											<option value="Morning">Morning</option>
+											<option value="Afternoon">Afternoon</option>
+											<option value="Evening">Evening</option>
+
+										</select>
+									</div>
+								</div>
+							</form>
+						</div>
+						<div class="col-6" style="margin-bottom: 15px">
+							<h6><strong>Time Estimate:</strong></h6>
+							<form action="" method="post">
+								{% csrf_token %}
+								<div id="div_id_priority" class="form-group">
+									<div class="">
+										<label class="hidden" style="display: none" for="timeEstimateSelect"></label>
+										<select name="priority" class="select form-control" id="timeEstimateSelect">
+											<option value="null">---------</option>
+											<option value="Up to 1 hour">Up to 1 hour</option>
+											<option value="Up to 3 hours">Up to 3 hours</option>
+											<option value="Up to half a day">Up to half a day</option>
+											<option value="Up to a day">Up to a day</option>
+											<option value="Up to 2 days">Up to 2 days</option>
+											<option value="Up to a week">Up to a week</option>
+										</select>
+									</div>
+								</div>
+							</form>
+						</div>
+						<div class="col-6">
+							<h6><strong>Priority:</strong></h6>
+							<form action="" method="post">
+								{% csrf_token %}
+								<div id="div_id_priority" class="form-group">
+									<div class="">
+										<label class="hidden" style="display: none" for="prioritySelect"></label>
+										<select name="priority" class="select form-control" id="prioritySelect">
+											<option value="null">---------</option>
+											<option value="Low">Low</option>
+											<option value="Medium">Medium</option>
+											<option value="High">High</option>
+											<option value="Critical">Critical</option>
+										</select>
+									</div>
+								</div>
+							</form>
+
+						</div>
+
+						<div class="col" style="">
+							<h6><strong>Story Type:</strong></h6>
+							<form action="" method="post">
+								{% csrf_token %}
+								<div id="div_id_priority" class="form-group">
+									<div class="">
+										<label class="hidden" style="display: none" for="storySelect"></label>
+										<select name="priority" class="select form-control" id="storySelect">
+											<option value="null">---------</option>
+											<option value="Task">Task</option>
+											<option value="Feature">Feature</option>
+											<option value="Issue">Issue</option>
+											<option value="Bug">Bug</option>
+											<option value="Chore">Chore</option>
+											<option value="Activity">Activity</option>
+										</select>
+									</div>
+								</div>
+							</form>
+						</div>
+
+					</div>
+
+				</div>
+				<div class="modal-footer d-flex justify-content-start" style="text-align: left;padding: 20px;"
+				     id="comment-section">
+					<form style="width: 100%;" id="update-comment-form" method="post">
+						{% csrf_token %}
+						<div style="" class="hidden spinner-border align-content-center " role="status"
+						     id="CommentSpinner">
+							<span class="sr-only hidden">Loading...</span>
+						</div>
+						<span id="all-comments" style="width: 100%;"></span>
+					</form>
+				</div>
+				<div class="modal-footer d-flex justify-content-start" style="text-align: left;padding: 20px;">
+					<form style="width: 100%;" id="add-comment-form" autocomplete="off">
+						{% csrf_token %}
+						<input class="form-control" type="text" style="width: 100%;" id="add-comment"
+						       placeholder="Type a comment..."/>
+						<input class="btn btn-light" type="submit"
+						       style="background: rgb(238,238,238);margin-top: 15px;" value="Add">
+					</form>
+				</div>
+				<div class="modal-footer" style="padding: 20px;">
+					<a class="btn btn-warning" type="button" onclick="deleteTask()">Delete</a>
+					<input class="btn btn-secondary" type="submit" value="Edit" onclick="editTask()">
+					<button class="btn btn-light" type="button" data-bs-dismiss="modal"
+					        style="background: rgb(238,238,238);">Done
+					</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" role="dialog" tabindex="-1" id="View-Task-Completed">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title" id="View-Task-Title-Completed"></h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body" style="padding: 30px;">
+
+					<h6><strong>State:</strong></h6>
+					<p id="View-Task-State"></p>
+					<h6><strong>Description:</strong></h6>
+					<p id="View-Task-Description-Completed"></p>
+
+					<div class="row">
+						<div class="col">
+							<h6><strong>Due:</strong></h6>
+							<p id="View-Task-DueDate-Completed"></p>
+						</div>
+						<div class="col-6">
+							<h6><strong>Sprint:</strong></h6>
+							<p id="View-Task-Sprint-Completed"></p>
+						</div>
+
+					</div>
+					<div class="row">
+						<div class="col-6" style="margin-bottom: 15px">
+							<h6><strong>Time of Day Preference:</strong></h6>
+							<p id="View-Task-TimeOfDay"></p>
+						</div>
+						<div class="col-6" style="margin-bottom: 15px">
+							<h6><strong>Time Estimate:</strong></h6>
+							<p id="View-Task-TimeEstimate"></p>
+						</div>
+						<div class="col-6">
+							<h6><strong>Priority:</strong></h6>
+							<p id="View-Task-Priority"></p>
+						</div>
+						<div class="col" style="margin-top: 10px;">
+							<h6><strong>Story Type:</strong></h6>
+							<p id="View-Task-StoryType"></p>
+						</div>
+
+					</div>
+				</div>
+				<div class="modal-footer d-flex justify-content-start" style="text-align: left;padding: 20px;"
+				     id="comment-section-Completed">
+					<div style="" class="hidden spinner-border align-content-center " role="status"
+					     id="CommentSpinnerCompleted">
+						<span class="sr-only hidden">Loading...</span>
+					</div>
+					<span id="all-comments-completed" style="width: 100%;"></span>
+				</div>
+				<div class="modal-footer d-flex justify-content-start" style="text-align: left;padding: 20px;">
+					<form style="width: 100%;" id="add-comment-form" autocomplete="off">
+						{% csrf_token %}
+						<input class="form-control" type="text" style="width: 100%;" id="add-comment"
+						       placeholder="Type a comment..."/>
+						<input class="btn btn-light" type="submit"
+						       style="background: rgb(238,238,238);margin-top: 15px;" value="Add">
+					</form>
+				</div>
+				<div class="modal-footer" style="padding: 20px;">
+					<a class="btn btn-warning" type="button" onclick="deleteTask()">Delete</a>
+					<input class="btn btn-secondary" type="submit" value="Edit" onclick="editTask()">
+					<button class="btn btn-light" type="button" data-bs-dismiss="modal"
+					        style="background: rgb(238,238,238);">Done
+					</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+	<div class="modal fade" role="dialog" tabindex="-1" id="View-Task-BurnDown">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Burn Down & Velocity</h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+
+				<div class="modal-body" style="padding: 10px;">
+
+					<h5 class="text-center" style="text-decoration: underline">Velocity Graph</h5>
+					<div>
+						<canvas id="velocityGraph"></canvas>
+					</div>
+					<br>
+					<p class="text-center"><strong><em><i class="fa fa-exclamation-circle "
+					                                      style="font-size: 22px; margin-right: 10px; margin-top: 15px; color: #FDC108"
+					                                      data-toggle="tooltip" data-placement="left"
+					                                      title="
+		1 Hour = 1 Point; 3 Hours = 3 Points; Half day = 5 Points; A day = 8 Points; 2 Days = 13 Points; A week = 34 Points."></i>Average
+						Velocity: </em></strong><span
+							id="averageVelocity"></span></p>
+					<br>
+					<h5 class="text-center" style="text-decoration: underline">Burn Down Graph</h5>
+					<div>
+						<canvas id="burnDownGraph"></canvas>
+					</div>
+					<br>
+					{#					<p class="text-center"><strong><em>Average Velocity: </em></strong><span id="averageVelocity"></span> </p>#}
+
+				</div>
+
+				<div class="modal-footer" style="padding: 20px;">
+
+					<button class="btn btn-light" type="button" data-bs-dismiss="modal"
+					        style="background: rgb(238,238,238);">Done
+					</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+{% endblock %}

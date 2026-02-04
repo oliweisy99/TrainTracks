@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block base %}
+	{% load static %}
+	{% load bootstrap4 %}
+	{% load crispy_forms_field %}
+	{% load crispy_forms_tags %}
+	{% load crispy_forms_filters %}
+	{% load i18n %}
+
+	<section style="height: 100%;margin-bottom: 30px;">
+		<div class="row d-flex justify-content-center" style="margin: auto;margin-top: 26px;width: 90%;">
+			<div class="col-12 col-md-4 text-start justify-content-center"
+			     style="text-align: center;padding-bottom: 10px;padding-top: 10px;">
+				<div style="border: 2px solid rgba(255,200,50,0.5);border-radius: 5px;box-shadow: 0px 0px 20px 1px rgb(231,231,231);padding: 15px; background: #ffffff">
+					<form action="" method="post" novalidate>
+						{% csrf_token %}
+						<h3 style="text-align: center;">Login&nbsp;</h3>
+						<div class="row " style="margin-top: 10px;">
+							<div class="col-12 form-template">
+								{{ form.username|as_crispy_field }}
+							</div>
+							<div class="col-12 form-template">
+								{{ form.password|as_crispy_field }}
+								<div class="col-12 offset-lg-0 form-template-col"
+								     style="text-align: start; margin-top: 10px;">
+									<a style="" href="{% url 'account_reset_password' %}">Forgot Password?</a>
+								</div>
+							</div>
+						</div>
+						<input style="font-weight: bold; margin-top: 10px;width: 100%;font-size: 20px;background: rgb(255,236,185);"
+						       class="btn" type="submit" value="Sign In">
+						<div style="margin-top: 10px; height: 1px;background: #ffc832;"></div>
+						{{ form.non_field_errors }}
+
+						<div class="text-start" style="margin-top: 15px;">
+							<h6 style="margin-bottom: 20px;">Don't have an account?
+								<a class=""
+								   href="{% url 'user:signup' %}">Sign
+									Up</a></h6>
+
+						</div>
+						<div class="" style="margin: auto; margin-top: 15px;">
+							<div class="googleIcon"
+							     style="background: url(/static/media/glogo.png) left / contain no-repeat;"></div>
+							{#						<a href="{% provider_login_url "google" %}"#}
+							<a href=""
+							   class="btn btn-danger shadow-sm "
+							   style="margin-top: 9px;margin-bottom: 10px; padding-left: 40px;color: rgb(0,0,0);background: rgb(255,255,255);border-color: #c1c1c1;">
+								Login
+								with Google</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block base %}
+	{% load static %}
+	{% load bootstrap4 %}
+	{% load crispy_forms_field %}
+	{% load crispy_forms_tags %}
+	{% load crispy_forms_filters %}
+	{% load i18n %}
+
+	<section style="height: 100%;margin-bottom: 30px;">
+		<div class="row d-flex justify-content-center" style="margin: auto;margin-top: 26px;width: 90%;">
+			<div class="col-12 col-md-4 text-start" style="text-align: center;padding-bottom: 10px;padding-top: 10px;">
+				<div style="border: 2px solid rgba(255,200,50,0.5);border-radius: 5px;box-shadow: 0px 0px 20px 1px rgb(231,231,231);padding: 15px; background: #ffffff">
+					<h3 style="text-align: center;">Signup</h3>
+					<div style="height: 1px;background: #ffc832;"></div>
+					<form method="post">
+						{% csrf_token %}
+						<div class="form-row d-flex">
+							<div class="row" style="margin-top: 10px;">
+								<div class="col-md-6">
+									<div class="col-md-12">
+										{{ form.first_name|as_crispy_field }}
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="col-md-12">
+										{{ form.last_name|as_crispy_field }}
+									</div>
+								</div>
+								<div class="col-12 form-template" style="margin-top: 10px;">
+									{{ form.email|as_crispy_field }}
+								</div>
+								<div class="col-12 form-template" style="margin-top: 10px;">
+									{{ form.password1|as_crispy_field }}
+								</div>
+								<div class="col-12 form-template" style="margin-top: 10px;">
+									{{ form.password2|as_crispy_field }}
+								</div>
+							</div>
+						</div>
+						<input style="margin-top: 10px;width: 100%;font-size: 20px;background: rgb(255,236,185); font-weight: bold " class="btn my-button" type="submit" value="Sign Up">
+												<div style=" margin-top: 10px; height: 1px;background: #ffc832;"></div>
+
+						<p class="text-start" style="margin-top: 10px;">Already have an account? Then please <a style=""
+			                                                               href="{% url 'user:signin' %}">Sign In</a>.
+			</p>
+{#						<div class="" style="margin: auto; margin-top: 20px;">#}
+{#							<div class="googleIcon"#}
+{#						     style="background: url(/static/media/glogo.png) left / contain no-repeat;"></div>#}
+						{#						<a href="{% provider_login_url "google" %}"#}
+{#						<a href=""#}
+{#						   class="btn btn-danger shadow-sm "#}
+{#						   style="margin-top: 9px;margin-bottom: 10px; padding-left: 40px;color: rgb(0,0,0);background: rgb(255,255,255);border-color: #c1c1c1;">     Sign Up#}
+{#							with Google</a>#}
+{##}
+{#						</div>#}
+					</form>
+
+				</div>
+			</div>
+		</div>
+	</section>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block base %}
+	{% load static %}
+	<script src="{% static 'js/taskBoardScript.js' %}" defer></script>
+
+	<div class="row" style="padding: 10px;margin-left: 0px;margin-right: 0px;">
+		<div class="col">
+			<h2 class="text-center" style="margin-top: 11px;"><strong>BackLog</strong></h2>
+		</div>
+	</div>
+	<div class="text-center"
+	     style="background: #fefefe;padding-top: 30px;padding-bottom: 50px;border: 5px solid rgb(213,213,213);border-right-width: 0px;border-left-width: 0px;margin-bottom: 0px;">
+		<div class="row" style="padding: 10px;margin-left: 0px;margin-right: 0px;">
+			<div class="col">
+				<h2 class="text-center" style="margin-top: 11px;"><i class="far fa-arrow-alt-circle-left float-start"
+				                                                     style="font-size: 22px;"></i><strong>Mon 1st Nov -
+					Sun 7th Nov 2022</strong><i class="far fa-arrow-alt-circle-right float-end"
+				                                style="font-size: 22px;"></i><strong>&nbsp; &nbsp;</strong></h2>
+			</div>
+		</div>
+		<button class="btn text-center" type="button"
+		        style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px;"><strong><em>Points
+			Left:</em></strong>&nbsp;25
+		</button>
+		<div class="text-start blockDiv"
+		     style="border-radius: 10px;border: 2px dotted rgb(160,160,160);margin-top: 33px;margin-bottom: 0px;"
+		     id="sprintTasksArea">
+			<div class="shadow verySmallBlock blockStyle draggable" draggable="true">
+				<div class="d-flex justify-content-center " style="height: 100%;">
+					<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+						Drag&nbsp;<br></h3>
+				</div>
+			</div>
+
+			<div class="text-center shadow veryBigBlock blockStyle draggable" draggable="true" data-bs-toggle="tooltip"
+			     data-bss-tooltip="" title="Task Details lorem ipsum detorateo">
+				<div class="d-flex justify-content-center" style="height: 100%;">
+					<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+						Tooltip<br></h3>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="text-start blockDiv" id="allTasksArea">
+		<div class="text-center shadow GinormousBlock blockStyle draggable" draggable="true">
+			<div class="d-flex justify-content-center" style="height: 100%;">
+				<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+					Drag&nbsp;<br></h3>
+			</div>
+		</div>
+
+		<div class="text-center shadow veryBigBlock blockStyle draggable" draggable="true">
+			<div class="d-flex justify-content-center" style="height: 100%;">
+				<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+					Task&nbsp;<br></h3>
+			</div>
+		</div>
+
+		<div class="shadow bigBlock blockStyle draggable" draggable="true">
+			<div class="d-flex justify-content-center" style="height: 100%;">
+				<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+					Task&nbsp;<br></h3>
+			</div>
+		</div>
+
+		<div class="shadow mediumBlock blockStyle draggable" draggable="true">
+			<div class="d-flex justify-content-center" style="height: 100%;">
+				<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+					Task&nbsp;<br></h3>
+			</div>
+		</div>
+		<div class="shadow smallBlock blockStyle draggable" draggable="true">
+			<div class="d-flex justify-content-center" style="height: 100%;">
+				<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+					Task&nbsp;<br></h3>
+			</div>
+		</div>
+		<div class="shadow bigBlock blockStyle draggable" draggable="true">
+			<div class="d-flex justify-content-center" style="height: 100%;">
+				<h3 class="d-flex justify-content-center align-items-center align-content-center justify-content-lg-center">
+					Task&nbsp;<br></h3>
+			</div>
+		</div>
+
+
+	</div>
+	<div class="d-flex justify-content-center" style="margin-top: 30px;margin-bottom: 30px;">
+		<button class="btn" type="button" style="font-size: 20px;background: rgb(255,221,130);margin-right: 7px;">
+			<strong><em>Add</em></strong></button>
+	</div>
+
+
+{% endblock %}

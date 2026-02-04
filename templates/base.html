@@ -1,0 +1,523 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+	<title>TrainTracks - Get On Track!</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Archivo+Black&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Autour+One&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Bangers&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Bungee+Shade&amp;display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cinzel&amp;display=swap">
+	<link rel="stylesheet" href="{% static 'bootstrap/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'css/styles.css' %}" type="text/css">
+	<link rel="stylesheet" href="{% static 'css/taskBoardStyles.css' %}" type="text/css">
+	<link rel="stylesheet" href="{% static 'css/newStyle.css' %}" type="text/css">
+	<link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}" type="text/css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="{% static 'bootstrap/js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'bootstrap/js/bs-init.js' %}"></script>
+	<script src="{% static 'jquery/jquery-1.11.0.min.js' %}"></script>
+	<script src="{% static 'jquery/jquery.min.js' %}"></script>
+
+	<link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/css/bootstrap4-toggle.min.css"
+	      rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script>
+	<script src="{% static 'js/declarations.js' %}" defer></script>
+	<script src="{% static 'js/pointSystem.js' %}" defer></script>
+	<script src="{% static 'js/adjustingFunctionality.js' %}" defer></script>
+	<script src="{% static 'js/blockArrangement.js' %}" defer></script>
+	<script src="{% static 'js/dragFunctionality.js' %}" defer></script>
+	<script src="{% static 'js/tasks.js' %}" defer></script>
+	<script src="{% static 'js/comments.js' %}" defer></script>
+	<script src="{% static 'js/mobileSpecific.js' %}" defer></script>
+	<script src="{% static 'js/burnDown.js' %}" defer></script>
+	<script src="{% static 'js/instantChanges.js' %}" defer></script>
+
+
+</head>
+
+
+<body style="background: #f7f7f7;">
+<style>
+	.verySmall {
+		height: 250px;
+	}
+
+	.smallB {
+		height: 287.5px;
+	}
+
+	.medium {
+		height: 325px;
+	}
+
+	.big {
+		height: 362.5px;
+	}
+
+	.veryBig {
+		height: 400px;
+	}
+
+	.ginormous {
+		height: 437.5px;
+	}
+
+	.grid {
+		display: grid;
+		grid-gap: 20px;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		grid-auto-rows: 5px;
+	}
+
+
+	.item {
+		background-color: #ffffff;
+
+	}
+
+
+	.title {
+		padding: 25px;
+	}
+
+	.title h3 {
+		font-size: 1.2em;
+
+		color: #000000;
+		text-transform: capitalize;
+	}
+
+	.project .title {
+		background-color: #607D8B;
+	}
+
+	.blog .title {
+		background-color: #ecae57;
+	}
+
+	.photo .title {
+		background-color: #f44336;
+	}
+
+	.desc {
+		padding: 10px 10px 5px 10px;
+	}
+
+	.desc img {
+		width: 50%;
+		margin: 0 10px 10px 0;
+		float: left;
+	}
+
+	.desc p {
+		margin-bottom: 10px;
+	}
+</style>
+
+<nav class="navbar navbar-dark navbar-expand-md d-flex justify-content-center navbar-styles"
+     style="background: rgb(255,236,185);text-align: center; ">
+	<div class="container-fluid">
+		{% if user.is_authenticated %}
+			<a class="navbar-brand" href="{% url 'agile:board' %}"
+			   style="color: rgb(0,0,0);"><strong>TrainTracks</strong></a>
+		{% else %}
+			<a class="navbar-brand" href="{% url 'home' %}" style="color: rgb(0,0,0);"><strong>TrainTracks</strong></a>
+		{% endif %}
+
+		<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navcol-1"><span
+				class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+		<div id="navcol-1" class="collapse navbar-collapse">
+
+			<ul class="navbar-nav ">
+				{% if user.is_authenticated %}
+					<li class="nav-item"><a class="nav-link active" href="{% url 'agile:board' %}"
+					                        style="color: rgb(0,0,0);"><strong>Board</strong></a></li>
+					<li class="nav-item">
+						<a onmouseover="this.style.cursor='pointer'" class="nav-link active" data-bs-toggle="modal"
+						   data-bs-target="#help"
+						   style="color: rgb(0,0,0);"><strong>Help</strong></a>
+					</li>
+
+				{% else %}
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:signin' %}"
+					                        style="color: rgb(0,0,0);"><strong>Login</strong></a></li>
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:signup' %}"
+					                        style="color: rgb(0,0,0);"><strong>Sign Up</strong></a></li>
+				{% endif %}
+
+			</ul>
+			{% if user.is_authenticated %}
+				<ul class="navbar-nav ms-auto justify-content-center align-items-center">
+					{#					<li class="nav-item" style="color: rgb(0,0,0); margin-right: 20px;">#}
+					{#						Smart Suggestions <input onchange="smartSuggestionsToggleFun()" id="smartSuggestionsToggle" type="checkbox" data-toggle="toggle" data-size="xs"#}
+					{#					</li>#}
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:logout' %}"
+					                        style="color: rgb(0,0,0);"><strong>Logout</strong></a></li>
+					<li class="nav-item"><a class="nav-link" href="{% url 'user:update' pk=user.pk %}"
+					                        style="color: rgba(0,0,0,0.55);"><i
+							class="fa fa-user"></i></a></li>
+
+
+				</ul>
+			{% endif %}
+		</div>
+	</div>
+</nav>
+<div class="modal fade" role="dialog" tabindex="-1" id="help">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<form action="" method="post">
+				{% csrf_token %}
+				<div class="modal-header">
+					<h4 class="modal-title">Help & Guidance</h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body" style="padding: 30px;">
+					<h4 style="padding: 10px; border: 2px solid #dadada; border-radius: 10px;" class=""
+					    onclick="$('.collapseHowTo').collapse('toggle')" onmouseleave="this.style.textDecoration=''"
+					    onmouseover="this.style.textDecoration='underline';this.style.cursor='pointer'"
+					    aria-expanded="false" aria-controls="collapseHowTo">
+						How To Use Train Tracks?
+					</h4>
+					<div class="collapse collapseHowTo" id="collapseHowTo">
+						<h6><strong>Step 1 - </strong> Add a Task. <br>(<strong>Task Groups</strong> are used and
+							created
+							to
+							separate tasks into a larger project.)</h6>
+						<img src="{% static 'media/addTask.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<h6><strong>Step 2 - </strong> Fill out details and press "Add" when done!</h6>
+						<img src="{% static 'media/taskDetails.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<h6><strong>Step 3 - </strong> When you're ready to work on the task, drag and drop it into the
+							<i>Sprint
+								Tasks</i> area.</h6>
+						<img src="{% static 'media/taskInSprint.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+
+						<h6><strong>Step 4 - </strong> Click on the task to view and edit various details.</h6>
+						<img src="{% static 'media/viewTask.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<h6><strong>Group:</strong> The Task Group this task belongs to.
+							<br><strong>State: </strong> Change to: "To Do, In Progress Or Complete" <br>
+							<strong>Due: </strong> Date the task is due to be completed <br>
+							<strong>Description: </strong> Extra details to describe the task <br>
+							<strong>Check List: </strong> Add items to the tasks check list <br>
+							<strong>Comments: </strong> Add a comment to the task</h6>
+						<h6><strong>Step 5 - </strong> Drag the task into the "Sprint Tasks" area when you're ready to start working on it</h6>
+						<h6><strong>Step 6 - </strong> Using Instant Features</h6>
+						<img src="{% static 'media/instantChanges.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<p>When the task appears on the board, you can click the buttons visible on them to change
+							qualities about it.
+							<br>
+							<br><strong>State: </strong> Change to: "To Do, In Progress Or Complete" <br>
+							<strong>Task Type: </strong> Change to: "Task, Feature, Bug, Chore, Activity" (also changes
+							the colour!) <br>
+							<strong>Priority: </strong> Change to: "Low, Medium, High, Critical" <br>
+							<strong>Time Estimate: </strong> Change to: "Up to 1 hour, Up to 3 hours, Up to half a day,
+							Up to a day, Up to 2 days" <br>
+							<br>
+							<i>Task Type, Priority & Time Estimate are part of the <strong>Smart
+								Suggestions</strong></i>. Click below to find out more!
+						</p>
+
+					</div>
+
+					<h4 style="padding: 10px; border: 2px solid #dadada; border-radius: 10px;" class=""
+
+					    onclick="$('#collapseWhatAreSmartSuggestions').collapse('toggle')"
+					    onmouseleave="this.style.textDecoration=''"
+					    onmouseover="this.style.textDecoration='underline';this.style.cursor='pointer'"
+
+					    aria-expanded="false" aria-controls="collapseWhatAreSmartSuggestions">
+						What Are Smart Suggestions?
+					</h4>
+					<div class="collapse" id="collapseWhatAreSmartSuggestions">
+						<h6>Using Smart Suggestions results in:</h6>
+						<ul>
+							<li>Achieving more in a week (sprint!)</li>
+							<li>Having a more realistic view of how much can be achieved in a week, or on a longer time
+								line too
+							</li>
+							<li>Increased productivity</li>
+							<li>Decrease in procrastination</li>
+							<li>Optimised work schedule</li>
+						</ul>
+
+						<h6>When creating a task you will see this button:</h6>
+						<img src="{% static 'media/smartSuggestionButton.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<h6>If you click it, you will see the following options:</h6>
+						<img src="{% static 'media/smartSuggestionOptions.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<p>By selecting these values for your task, you allow Train Tracks to start to make
+							<strong>Smart Suggestions</strong> to it, based off your past activity.</p>
+						<p>These optional parameters are used to keep more on track of your tasks and projects.</p>
+						<p>The more you use them, the more Train Track learns to adjust the parameters based on the
+							reality of how accurate your own predictions of how long it takes to complete tasks</p>
+						<img src="{% static 'media/smartSuggestion.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<h6><i>Clicking "Yes" will adjust the "Time Estimate" parameter, whilst clicking "No", will
+							dismiss the suggestion.</i></h6>
+						<p>In the above example, in the past, <i>Train Tracks</i> noticed that tasks similar to <strong>Task
+							Tile</strong> took longer than expected (Underestimated).<br>
+							Therefore, it suggests instead of expecting it to take <strong>Up to 3 hours</strong> to
+							complete, you should expect it to take <strong>Up to half a day</strong>.</p>
+						<p><strong>Priority & Time of Day</strong> are further parameters that will be suggested to
+							modify if initialised.</p>
+						<h6>Details below explain how to get the most out of smart suggestions!</h6>
+					</div>
+
+					<h4 style="padding: 10px; border: 2px solid #dadada; border-radius: 10px;" class=""
+
+					    onclick="$('#collapseImproveSuggestions').collapse('toggle')"
+					    onmouseleave="this.style.textDecoration=''"
+					    onmouseover="this.style.textDecoration='underline';this.style.cursor='pointer'"
+
+					    aria-expanded="false" aria-controls="collapseImproveSuggestions">
+						How To Use Smart Suggestions?
+					</h4>
+					<div class="collapse" id="collapseImproveSuggestions">
+						<h6>Once you have created a task, to allow Train Tracks to monitor your progress, it is
+							important to follow these steps:</h6>
+						<ol>
+							<li>Train Tracks base suggestions off time estimation, so make sure you set a <strong>Time
+								Estimate</strong>.
+								<br><strong>Important! </strong>When selecting the time estimate, consider how long it
+								will take to complete once the task has been dragged in the sprint.
+								Take into account how long it will take you to get started, how long you will spend
+								procrastinating, how long it will take you to finish it.
+								Don’t just think about the overall activity, think about everything else too!
+							</li>
+							<li>When you're working on a task, click the "To do" button to show the "In Progress"
+								button.
+								<img src="{% static 'media/InProgressTask.png' %}" alt="" class="img-fluid"
+								     style="border: 1px solid #e5e5e5">
+							</li>
+							<p>This will start the timer that monitors your time estimate to determine whether you
+								<strong>Over Estimate</strong>
+								or <strong>Under Estimate</strong> the task.</p>
+							<li>Remember, the over estimation and under estimation suggestions considers the <strong>Task
+								Type</strong> and the
+								<strong>Priority</strong> you set the task too to when putting forward suggestions!
+							</li>
+							<li>You can click the refresh icon to stay on track of the <strong>Time Elapsed</strong>, to
+								make sure your on track!
+							</li>
+						</ol>
+					</div>
+					<h4 style="padding: 10px; border: 2px solid #dadada; border-radius: 10px;" class=""
+
+					    onclick="$('#collapseSizingPoints').collapse('toggle')"
+					    onmouseleave="this.style.textDecoration=''"
+					    onmouseover="this.style.textDecoration='underline';this.style.cursor='pointer'"
+
+					    aria-expanded="false" aria-controls="collapseSizingPoints">
+						How Sizing & Points Work?
+					</h4>
+					<div class="collapse" id="collapseSizingPoints">
+						<p>Once you start using <strong>Smart Suggestion Options</strong>, the size of the task will
+							appear different.</p>
+						<img src="{% static 'media/taskSizing.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5">
+						<p>The larger the task, the more Train Tracks recommends you to focus on it first!</p>
+						<p>Size is calculated by the following:</p>
+						<ul>
+							<li>Lower priority = Decrease Task Size</li>
+							<li>Higher priority = Increase Task Size</li>
+							<li>Higher Time Estimate = Decrease Task Size</li>
+							<li>Lower Time Estimate = Increase Task Size</li>
+							<li>If the Time of Day preference is reached, increase Task Size</li>
+						</ul>
+						<p>The <strong>Priority</strong> increases the task size (as you increase the priority) so that
+							you know which task needs to be completed more urgently.</p>
+						<p>The <strong>Time Estimate</strong> decreases the task size (as you increase the time
+							estimate) so that you can focus on smaller tasks first to get those out the way, before
+							focusing on larger tasks.</p>
+						<p>The <strong>Time of Day Preference</strong> increases the size of the task when the time of
+							day set is reached so that the task can be focused when you're most productive.</p>
+						<h6>How do points work?</h6>
+						<img src="{% static 'media/pointSystem.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5">
+
+						<p>Points are based off of the Time Estimate you set the task.</p>
+						<ul>
+							<li>Up to 1 hour = 1 point</li>
+							<li>Up to 3 hours = 3 points</li>
+							<li>Up to half a day = 5 points</li>
+							<li>Up to a day = 8 points</li>
+							<li>Up to 2 days = 34 points</li>
+						</ul>
+
+						<p>The point system is based on a Fibonacci sequence to roughly estimate the time estimate (in
+							work hours)!</p>
+						<img src="{% static 'media/burnDownGraphs.png' %}" alt="" class="img-fluid"
+						     style="border: 1px solid #e5e5e5"><br><br>
+						<p>If you click the points displayed above the <i>Sprint Tasks</i> box, you'll be able to view a
+							run down of your Burn Down and Velocity week to week.</p>
+
+					</div>
+					{#					<h4 style="padding: 10px; border: 2px solid #dadada; border-radius: 10px;" class=""#}
+					{##}
+					{#					    onclick="$('#collapseVideoTutorials').collapse('toggle')"#}
+					{#					    onmouseleave="this.style.textDecoration=''"#}
+					{#					    onmouseover="this.style.textDecoration='underline';this.style.cursor='pointer'"#}
+					{##}
+					{#					    aria-expanded="false" aria-controls="collapseVideoTutorials">#}
+					{#						Video Tutorials#}
+					{#					</h4>#}
+					{#					<div class="collapse" id="collapseVideoTutorials">#}
+					{#						<p>Coming Soon</p>#}
+					{#					</div>#}
+					<h4 style="padding: 10px; border: 2px solid #dadada; border-radius: 10px;" class=""
+
+					    onclick="$('#collapseContactHelp').collapse('toggle')"
+					    onmouseleave="this.style.textDecoration=''"
+					    onmouseover="this.style.textDecoration='underline';this.style.cursor='pointer'"
+
+					    aria-expanded="false" aria-controls="collapseContactHelp">
+						Contact Help & Support
+					</h4>
+					<div class="collapse" id="collapseContactHelp">
+						<p>Email us at: <strong><i>traintrackstech@gmail.com</i></strong> for any questions or
+							queries
+							you have.</p>
+					</div>
+
+
+					{#					<h2>Welcome To. TrainTracks!</h2>#}
+					{#					<p><i>TrainTracks Technology</i> is an application that will adapt and learn the more you use it.#}
+					{#					</p>#}
+					{#					<p>What exactly is TrainTracks, and how do I use it you ask? ...Let's find out!</p>#}
+					{#					<h2>TrainTracks Learns & Adapts!</h2>#}
+					{#					<p>As you complete stories, TrainTracks will start to <strong>learn how accurate your predictions#}
+					{#						are</strong> of the stories you create.#}
+					{#						<br>#}
+					{#						I.e., if you create a story and predict it to take 3 hours, but it takes you 1 hour, TrainTracks#}
+					{#						will learn from this based on the <strong>story type</strong>, it's <strong>priority</strong>,#}
+					{#						the <strong>time estimate</strong> selected and the <strong>time of day</strong> you started and#}
+					{#						completed it!#}
+					{#						<br>A statistical model will be created to make suggestions to similar stories that get created!<br>#}
+					{#						These suggestions will help you have a <strong>more realistic sprint</strong> as weeks go on, so#}
+					{#						you know what can be completed in a week.#}
+					{#						<br>#}
+					{#						This can result in more work getting done, you having a more accurate representation of your#}
+					{#						work load to know if you're on track and having a more realistic outlook of the stories you have#}
+					{#						to complete.</p>#}
+					{#					<h2>How to use Train Tracks</h2>#}
+					{#					<p>The bigger the size of the story block, the more you should prioritise and focus on that#}
+					{#						story.</p>#}
+					{#					<p>Use suggestions to adjust your tasks and get more accurate suggestions by using TrainTracks!</p>#}
+					{#					<p>Read the documentation below to get started!</p>#}
+					{#					<h3 style="text-decoration: underline">Introduction</h3>#}
+					{#					<p>Traintracks helps you increase your productivity whilst undergoing a project (or projects!).</p>#}
+					{#					<p>It does this by <strong>learning from the way you use the application</strong> and approach#}
+					{#						getting tasks#}
+					{#						done.</p>#}
+					{#					<p>The two basic elements to TrainTracks follow an <strong>Agile framework</strong>.#}
+					{#						<br><i>Stories</i> and <i>Epics</i> are used to break tasks down into more manageable steps.#}
+					{#						<br><br>#}
+					{#						Deciding which task to work on is as easy as looking at which one is the biggest.#}
+					{#						Traintracks automatically <strong>resizes the tasks to prioritise and suggest</strong> which#}
+					{#						ones you should work on to#}
+					{#						<i>maximise your output.</i><br>#}
+					{##}
+					{#					</p>#}
+					{##}
+					{#					<br><br>#}
+					{#					<h3 style="text-decoration: underline">Stories</h3>#}
+					{#					<p><strong>To create a story, click on the "+ Story" button at the bottom of the board#}
+					{#						page </strong></p>#}
+					{#					<h6><i>What are stories?</i></h6>#}
+					{#					<p>A story details either a <i>Task, Feature, Issue, Bug, Chore</i> or <i>Activity </i>#}
+					{#						that you have to do for your project.</p>#}
+					{#					<p>You can give a story a title, assign it's due date, the sprint you'd like it be in and a#}
+					{#						description.</p>#}
+					{#					<h4>How Train Tracks monitors, adjusts and adapts:</h4>#}
+					{#					<br><br>#}
+					{#					<p>By setting the story's <i>Priority, Time Estimate, Story Type </i> and even <i>Prefer to#}
+					{#						Focus</i> parameters,#}
+					{#						the system will start to <i>monitor, analyse and predict</i> using <strong>statistical#}
+					{#							modelling</strong>#}
+					{#						to determine how effective you are for stories of these types.</p>#}
+					{#					<p>Suggestions will slowly start to be made. <i><strong>TrainTracks Technology</strong></i> learns#}
+					{#						from whether you overestimated or underestimated the stories you create.</p>#}
+					{#					<p>This will result in suggestions being made to your stories to adjust and optimise them.#}
+					{#						This will help you maximise the amount of work you get done in a sprint.</p>#}
+					{##}
+					{#					<p><strong>So that Train Tracks can monitor the completion time of tasks, <i>it is essential to#}
+					{#						change the State to in progress!</i>#}
+					{#						Without doing so, Train Tracks will only be able to make estimated adjustments that won't be as#}
+					{#						effective if you do otherwise.</strong></p>#}
+					{#					<h3 style="text-decoration: underline">Epic</h3>#}
+					{##}
+					{#					<p>An epic is used to group a large collection of stories under one project.#}
+					{#						Epics are identified with a colour border, which can be chosen and created by clicking the#}
+					{#						<strong>"+ Epic"</strong> button.</p>#}
+					{#					<h3 style="text-decoration: underline">Sprints</h3>#}
+					{#					<p>You can drag and drop stories between sprints by clicks and dragging them into the two dotted#}
+					{#						boxes at the bottom of the page.#}
+					{#						<br>By moving the sprints using the arrow buttons, you can either manually place them in a#}
+					{#						sprint yourself, or simply edit the story and do it from there. </p>#}
+					{#					<h3 style="text-decoration: underline">Burn down & Velocity</h3>#}
+					{#					<p>You can monitor your progress by clicking on the stats that are shown above the board.</p>#}
+					{#					<h5>Velocity Graph</h5>#}
+					{#					<p>This shows how much you set to achieve against how much you actually achieve in each sprint.</p>#}
+					{#					<h5>Average Velocity</h5>#}
+					{#					<p>You will also see your <strong>average velocity</strong>, which shows you how much you are#}
+					{#						achieving on average each sprint.#}
+					{#						This changes as time goes on.</p>#}
+					{#					<h5>Burn Down Graph</h5>#}
+					{#					<p>The burn down graph shows you how many of your tasks you should have completed at each point of#}
+					{#						the week to stay on track.#}
+					{#						It shows you this in comparison to how you actually are doing in real time. </p>#}
+
+				</div>
+				<div class="modal-footer" style="padding: 20px;">
+					<button class="btn btn-light" type="button" data-bs-dismiss="modal">Close</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+{% block base %}
+
+
+{% endblock %}
+
+<script type="text/javascript">
+	//https://css-tricks.com/piecing-together-approaches-for-a-css-masonry-layout/
+	function resizeGridItem(item) {
+		var grid = document.getElementsByClassName("grid")[0];
+		var rowHeight = parseInt(window.getComputedStyle(grid).getPropertyValue('grid-auto-rows'));
+		var rowGap = parseInt(window.getComputedStyle(grid).getPropertyValue('grid-row-gap'));
+		var rowSpan = Math.ceil((item.querySelector('.content').getBoundingClientRect().height + rowGap) / (rowHeight + rowGap));
+		item.style.gridRowEnd = "span " + rowSpan;
+
+
+	function resizeAllGridItems() {
+		var allItems = document.getElementsByClassName("item");
+		for (x = 0; x < allItems.length; x++) {
+			resizeGridItem(allItems[x]);
+		}
+	}
+
+	function resizeInstance(instance) {
+		var item = instance.elements[0];
+		resizeGridItem(item);
+	}
+
+	window.onload = resizeAllGridItems();
+	window.addEventListener("resize", resizeAllGridItems);
+</script>
+
+</body>
+
+</html>
